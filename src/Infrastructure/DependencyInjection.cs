@@ -103,7 +103,7 @@ namespace Infrastructure
 
             services.AddScoped<ITokenProvider, TokenProvider>();
 
-            services.AddScoped<IInvoicePdfGenerator, InvoicePdfGenerator>();
+            // services.AddScoped<IInvoicePdfGenerator, InvoicePdfGenerator>();
 
             services.AddScoped<INotificationService, NotificationService>();
 

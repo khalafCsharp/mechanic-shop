@@ -444,7 +444,6 @@
           "Microsoft.Extensions.Caching.Hybrid": "10.10.0",
           "Microsoft.NET.Test.Sdk": "17.14.1",
           "Moq": "4.20.72",
-          "QuestPDF": "2026.9.0",
           "Scalar.AspNetCore": "2.17.7",
           "Serilog.AspNetCore": "10.0.0",
           "Serilog.Sinks.Seq": "9.1.0",

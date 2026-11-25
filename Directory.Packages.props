@@ -37,6 +37,6 @@
     <PackageVersion Include="Serilog.Sinks.Seq" Version="9.1.0" />
    
     <!-- Misc -->
-    <PackageVersion Include="QuestPDF" Version="2026.9.0" />
+    <!-- <PackageVersion Include="QuestPDF" Version="2026.9.0" /> -->
   </ItemGroup>
 </Project>

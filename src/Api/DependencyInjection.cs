@@ -17,7 +17,7 @@ namespace Api
     {
         public static IServiceCollection AddPresentation(this IServiceCollection services, IConfiguration configuration)
         {
-               QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+            //    QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
             services.AddOutputCache()
             .AddCustomProblemDetails()
             .AddApiDocumentation()
