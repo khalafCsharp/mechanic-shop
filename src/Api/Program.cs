@@ -16,7 +16,8 @@ var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddCors(options => options.AddPolicy(
                 appSettings.CorsPolicyName,
                 policy => policy
-                    .WithOrigins(appSettings.AllowedOrigins!)
+                    // .WithOrigins(appSettings.AllowedOrigins!)
+                    .WithOrigins( ["http://localhost:3500", "https://nice-forest-00ee82100.6.azurestaticapps.net"])
                     .AllowAnyHeader()
                     .AllowAnyMethod()
                     .AllowCredentials()));

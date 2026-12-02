@@ -163,7 +163,8 @@ namespace Api
             app.UseSerilogRequestLogging();
 
 
-            app.UseCors(configuration["AppSettings:CorsPolicyName"]!);
+            app.UseCors(configuration["MechanicShop"]!);
+            // app.UseCors(configuration["AppSettings:CorsPolicyName"]!);
 
 
             app.UseRateLimiter();
