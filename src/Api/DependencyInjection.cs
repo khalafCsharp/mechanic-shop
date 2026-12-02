@@ -164,7 +164,7 @@ namespace Api
 
 
             
-            app.UseCors(configuration["AppSettings:CorsPolicyName"]!);
+app.UseCors(configuration["AppSettings:CorsPolicyName"]!);
 
 
             app.UseRateLimiter();
