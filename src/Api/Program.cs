@@ -16,6 +16,7 @@ builder.Services
 builder.Host.UseSerilog();
 
 var app = builder.Build();
+await app.InitialiseDatabaseAsync();
 
 if (app.Environment.IsDevelopment())
 {
@@ -30,7 +31,7 @@ else
     app.UseHsts();
 }
 
-  await app.InitialiseDatabaseAsync();
+
 
 app.UseCoreMiddlewares(builder.Configuration);
 
