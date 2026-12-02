@@ -23,12 +23,14 @@ if (app.Environment.IsDevelopment())
 
     app.MapScalarApiReference();
 
-    await app.InitialiseDatabaseAsync();
+  
 }
 else
 {
     app.UseHsts();
 }
+
+  await app.InitialiseDatabaseAsync();
 
 app.UseCoreMiddlewares(builder.Configuration);
 
