@@ -25,8 +25,8 @@ namespace Api
             .AddControllerWithJsonConfiguration()
             .AddIdentityInfrastructure()
             .AddAppRateLimiting()
-            .AddCustomApiVersioning()
-            .AddConfiguredCors(configuration);
+            .AddCustomApiVersioning();
+            // .AddConfiguredCors(configuration);
 
             return services;
         }
@@ -69,22 +69,22 @@ namespace Api
             return services;
         }
 
-        private static IServiceCollection AddConfiguredCors(this IServiceCollection services, IConfiguration configuration)
-        {
-            services.Configure<AppSettings>(configuration.GetSection("AppSettings"));
+        // private static IServiceCollection AddConfiguredCors(this IServiceCollection services, IConfiguration configuration)
+        // {
+        //     services.Configure<AppSettings>(configuration.GetSection("AppSettings"));
 
-            var appSettings = configuration.GetSection("AppSettings").Get<AppSettings>()!;
+        //     var appSettings = configuration.GetSection("AppSettings").Get<AppSettings>()!;
 
-            services.AddCors(options => options.AddPolicy(
-                appSettings.CorsPolicyName,
-                policy => policy
-                    .WithOrigins(appSettings.AllowedOrigins!)
-                    .AllowAnyHeader()
-                    .AllowAnyMethod()
-                    .AllowCredentials()));
+        //     services.AddCors(options => options.AddPolicy(
+        //         appSettings.CorsPolicyName,
+        //         policy => policy
+        //             .WithOrigins(appSettings.AllowedOrigins!)
+        //             .AllowAnyHeader()
+        //             .AllowAnyMethod()
+        //             .AllowCredentials()));
 
-            return services;
-        }
+        //     return services;
+        // }
 
         private static IServiceCollection AddIdentityInfrastructure(this IServiceCollection services)
         {

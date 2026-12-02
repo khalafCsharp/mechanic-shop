@@ -2,11 +2,24 @@ using Api;
 using Application;
 using Infrastructure;
 using Infrastructure.RealTime;
+using Infrastructure.Settings;
 using MechanicShop.Infrastructure.Data;
 using Scalar.AspNetCore;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+ builder.Services.Configure<AppSettings>(builder.Configuration.GetSection("AppSettings"));
+
+            var appSettings = builder.Configuration.GetSection("AppSettings").Get<AppSettings>()!;
+
+            builder.Services.AddCors(options => options.AddPolicy(
+                appSettings.CorsPolicyName,
+                policy => policy
+                    .WithOrigins(appSettings.AllowedOrigins!)
+                    .AllowAnyHeader()
+                    .AllowAnyMethod()
+                    .AllowCredentials()));
 
 builder.Services
     .AddPresentation(builder.Configuration)
